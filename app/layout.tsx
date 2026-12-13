@@ -5,6 +5,8 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 
+import { AudioProvider } from "@/components/providers/audio-provider";
+import { LanguageProvider } from "@/components/providers/language-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import "./globals.css";
 
@@ -37,9 +39,14 @@ return (
     <body
       className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
     >
-      <ThemeProvider>
-        {children}
-      </ThemeProvider>
+      <noscript>
+        <style>{`[data-entry-gate] { display: none; }`}</style>
+      </noscript>
+      <LanguageProvider>
+        <AudioProvider>
+          <ThemeProvider>{children}</ThemeProvider>
+        </AudioProvider>
+      </LanguageProvider>
     </body>
   </html>
 );

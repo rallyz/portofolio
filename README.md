@@ -30,6 +30,18 @@ pnpm start    # serve the production build
 
 ## Features
 
+- Entry gate: a lightweight cinematic "press enter" screen (staggered rise,
+  film grain, blinking prompt) with an explicit with-sound / without-sound
+  choice; the lofi BGM is synthesized live with WebAudio (no audio files)
+  and scaled from a header volume slider popover with eased fades
+- Centered glass navbar pill with icon-only controls: globe language
+  dropdown (two-phase fade-out/in switches, persisted), speaker volume
+  slider popover (persisted), and a grouped palette theme panel with
+  swatches (persisted via next-themes); theme changes cross-fade
+- Scroll-driven project diagram: pastel schematic tiles step through how
+  this site loads (browser, Next.js render, static delivery, paint)
+- Three languages (English, Indonesian, Japanese) with a header switcher,
+  persisted in localStorage
 - Hero with anchor CTAs to `#projects` and `#contact`
 - Projects section: this repository as a real, linked entry; a second slot is
   an explicitly labeled placeholder until a real project is added
@@ -49,11 +61,13 @@ app/
   page.tsx          home page (header, hero, projects, expertise, contact, footer)
   globals.css       design tokens, Tailwind v4 theme mapping, base styles
 components/
-  layout/           Container, SectionHeading
-  providers/        ThemeProvider (next-themes)
+  layout/           Container, SectionHeading, EntryGate, LanguageSwitcher, SoundToggle, ProjectDiagram
+  providers/        ThemeProvider, LanguageProvider, AudioProvider
   ui/               Button, Badge, ThemeToggle
 lib/
   utils.ts          cn() class helper
+  i18n.ts           en/id/ja dictionaries
+  audio.ts          procedural WebAudio lofi engine
 DESIGN.md           design direction and documented decisions
 ```
 
@@ -69,3 +83,13 @@ DESIGN.md           design direction and documented decisions
   added and verified against the production server.
 - Fixed a pre-existing lint error in ThemeToggle by replacing the
   effect-based mounted check with `useSyncExternalStore`.
+- Added the entry gate with a lightweight cinematic settle and film grain,
+  a synthesized lofi BGM with a with-sound / without-sound choice (mutable
+  afterwards from the header), and English / Indonesian / Japanese UI
+  strings with a persisted switcher. Light and dark themes are unchanged
+  and both remain fully tokenized.
+- Polished motion per the warm paper schematic recommendation: sticky header
+  with scroll progress, film grain across the page, cross-fading theme
+  changes, fading language switches, eased volume fades with +/- controls,
+  and the scroll-driven pastel project diagram. Header controls moved into a
+  centered glass pill with animated popovers for language, volume, and theme.

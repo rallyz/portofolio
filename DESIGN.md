@@ -36,6 +36,44 @@ warm-paper schematic style, dial ENERGY 2 / RHYTHM 2 / MOTION 1.
   as small schematics (index, stack, status), not stock cards.
 - 4px radius at most: paper is square; rounding is reserved for nothing pill-shaped.
 
+## Entry gate and sound
+
+- Before the page, a full-screen paper gate asks for entry (Enter key or a real
+  button): the cinematic is one slow settle, staggered rises, a blinking prompt
+  cursor, and film grain. Transform and opacity only; it exits by sliding up.
+- Sound is the visitor's explicit choice on the gate ("with sound" / "without
+  sound"), never autoplay. The lofi loop is synthesized live with WebAudio
+  (pads + vinyl hiss through a lowpass), so there are no audio files, no
+  network requests, and no licensing surface. A header toggle mutes it anytime.
+- Under `prefers-reduced-motion` every gate animation collapses to near-instant.
+
+## Languages
+
+- English, Indonesian, and Japanese from one dictionary (`lib/i18n.ts`);
+  choice persists in localStorage and sets `<html lang>`.
+- Japanese text falls back to the system CJK font stack instead of shipping a
+  heavy Japanese webfont for a handful of strings.
+
+## Motion and transitions
+
+- Theme changes cross-fade over 350ms (token colors ease instead of snapping);
+  the same global rule collapses under `prefers-reduced-motion`.
+- The header is one centered glass pill (the single glass surface in the
+  system, purpose: legibility over scrolling diagrams). Language, volume,
+  and theme popovers pop in and out over 200ms, close on outside click or
+  Escape, and return focus to their toggle on selection.
+- Language changes run fade-out (190ms), swap, then fade-in (200ms) with the
+  switcher disabled meanwhile; language, volume, and theme persist.
+- Language switches fade and rise the main content once (450ms), header stays
+  put so the switcher keep focus. The gate content fades the same way.
+- Sound fades with 800ms ramps on mute/unmute and 350ms steps on the header
+  volume +/- controls (0.1 steps, 0 to 1, persisted in the audio engine).
+- The projects diagram is scroll-driven: scrolling through the section steps
+  through browser, server render, static delivery, and paint, with pastel
+  tiles and ink hairlines. Steps are also real buttons.
+- The header is sticky with a solid paper background and a 3px accent scroll
+  progress rule on the very top edge. No glass blur anywhere.
+
 ## Rules for future work
 
 - Every interactive element is a real `<button>` or `<a href>` with a visible

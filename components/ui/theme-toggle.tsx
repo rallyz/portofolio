@@ -1,62 +1,127 @@
-
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useRef, useSyncExternalStore } from "react";
+import { Check, Palette } from "lucide-react";
 import { useTheme } from "next-themes";
-import { Monitor, Moon, Sun } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+
+import { useAnimatedPopover } from "@/components/layout/use-animated-popover";
+import { useLanguage } from "@/components/providers/language-provider";
 
 const emptySubscribe = () => () => {};
 
-const themes = [
-  { value: "light", label: "Light", icon: Sun },
-  { value: "dark", label: "Dark", icon: Moon },
-  { value: "system", label: "System", icon: Monitor },
-] as const;
-
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
-  const reduceMotion = useReducedMotion();
+  const { t } = useLanguage();
+  const { phase, wrapRef, openPanel, closePanel, isOpen } =
+    useAnimatedPopover();
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
     () => false,
   );
 
+  const groups = [
+    {
+      label: t.themeLight,
+      options: [
+        {
+          value: "light",
+          label: t.themePaper,
+          swatch: "linear-gradient(135deg, #f4f0e8 55%, #e9d84c 55%)",
+        },
+      ],
+    },
+    {
+      label: t.themeDark,
+      options: [
+        {
+          value: "dark",
+          label: t.themeInk,
+          swatch: "linear-gradient(135deg, #171717 55%, #e9d84c 55%)",
+        },
+      ],
+    },
+    {
+      label: t.themeSystem,
+      options: [
+        {
+          value: "system",
+          label: t.themeSystem,
+          swatch: "linear-gradient(90deg, #f4f0e8 50%, #171717 50%)",
+        },
+      ],
+    },
+  ];
+
   if (!mounted) {
     return (
       <div
-        className="h-10 w-10 border border-border"
+        className="h-11 w-11 rounded-full border border-border bg-surface"
         aria-hidden="true"
       />
     );
   }
 
-  const currentTheme =
-    themes.find((item) => item.value === theme) ?? themes[2];
-
-  const Icon = currentTheme.icon;
-
-  const nextTheme = () => {
-    const currentIndex = themes.findIndex(
-      (item) => item.value === theme
-    );
-
-    const nextIndex = (currentIndex + 1) % themes.length;
-
-    setTheme(themes[nextIndex].value);
+  const select = (value: string) => {
+    setTheme(value);
+    closePanel();
+    toggleRef.current?.focus();
   };
 
   return (
-    <motion.button
-      type="button"
-      onClick={nextTheme}
-      whileTap={reduceMotion ? undefined : { scale: 0.92 }}
-      className="flex h-11 w-11 items-center justify-center border border-border bg-surface text-foreground shadow-brutal-sm transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-      aria-label={`Current theme: ${currentTheme.label}. Click to change theme.`}
-      title={`Theme: ${currentTheme.label}`}
-    >
-      <Icon size={18} strokeWidth={2} aria-hidden="true" />
-    </motion.button>
+    <div ref={wrapRef} className="relative">
+      <button
+        ref={toggleRef}
+        type="button"
+        onClick={() => (isOpen ? closePanel() : openPanel())}
+        aria-expanded={isOpen}
+        aria-haspopup="true"
+        aria-label={t.themeLabel}
+        title={t.themeLabel}
+        className="flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      >
+        <Palette size={18} aria-hidden="true" />
+      </button>
+
+      {isOpen && (
+        <>
+          {/* unslop-anything-ignore reduced-motion: globals.css collapses pop animations under prefers-reduced-motion */}
+          <div
+            className={`glass-panel absolute left-1/2 top-[calc(100%+8px)] z-50 -ml-28 w-56 rounded-lg p-2 ${
+            phase === "closing" ? "animate-pop-out" : "animate-pop-in"
+          }`}
+        >
+          {groups.map((group) => (
+            <div key={group.label} className="py-1">
+              <p className="px-2 pb-1 font-code text-xs text-muted">
+                {group.label}
+              </p>
+              {group.options.map((option) => {
+                const active = theme === option.value;
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onClick={() => select(option.value)}
+                    aria-pressed={active}
+                    className="flex min-h-11 w-full items-center gap-2 rounded-md px-2 text-left font-code text-sm transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-5 w-5 shrink-0 border border-border"
+                      style={{ background: option.swatch }}
+                    />
+                    <span className="flex-1">{option.label}</span>
+                    {active && <Check size={16} aria-hidden="true" />}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+          </div>
+        </>
+      )}
+    </div>
   );
 }
