@@ -1,10 +1,12 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { Monitor, Moon, Sun } from "lucide-react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
+
+const emptySubscribe = () => () => {};
 
 const themes = [
   { value: "light", label: "Light", icon: Sun },
@@ -14,11 +16,12 @@ const themes = [
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const reduceMotion = useReducedMotion();
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
 
   if (!mounted) {
     return (
@@ -48,12 +51,12 @@ export function ThemeToggle() {
     <motion.button
       type="button"
       onClick={nextTheme}
-      whileTap={{ scale: 0.92 }}
-      className="flex h-10 w-10 items-center justify-center border border-border bg-surface text-foreground shadow-brutal-sm transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal focus-visible:outline-none"
+      whileTap={reduceMotion ? undefined : { scale: 0.92 }}
+      className="flex h-11 w-11 items-center justify-center border border-border bg-surface text-foreground shadow-brutal-sm transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
       aria-label={`Current theme: ${currentTheme.label}. Click to change theme.`}
       title={`Theme: ${currentTheme.label}`}
     >
-      <Icon size={18} strokeWidth={2} />
+      <Icon size={18} strokeWidth={2} aria-hidden="true" />
     </motion.button>
   );
 }

@@ -2,7 +2,6 @@
 import type { Metadata } from "next";
 import {
   Space_Grotesk,
-  Inter,
   JetBrains_Mono,
 } from "next/font/google";
 
@@ -15,12 +14,6 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
@@ -28,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Your Name | Software Engineer",
+  title: "rallyz | Software Engineer",
   description:
-    "Software Engineer focused on building web applications, backend systems, and meaningful digital experiences.",
+    "Software engineer building web applications and backend systems, from data models and APIs to the interfaces people use every day.",
 };
 
 export default function RootLayout({
@@ -42,7 +35,7 @@ export default function RootLayout({
 return (
   <html lang="en" suppressHydrationWarning>
     <body
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
     >
       <ThemeProvider>
         {children}

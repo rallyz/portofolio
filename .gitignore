@@ -41,5 +41,6 @@ yarn-error.log*
 next-env.d.ts
 
 # local skills
-D:\programm\portofolio\.unslop-anything
-D:\programm\portofolio\anti-slop
+.unslop-anything/
+anti-slop/
+.unslopovich/

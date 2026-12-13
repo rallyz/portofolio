@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# portofolio — rallyz
 
-## Getting Started
+Personal portfolio site for a software engineer: a warm-paper schematic
+(brutalist-leaning) one-page site built with Next.js. Design direction lives
+in `DESIGN.md`.
 
-First, run the development server:
+## Stack
+
+- Next.js 16.4.6 (App Router, static prerender) + React 19 + TypeScript
+- Tailwind CSS v4 (`@theme` tokens in `app/globals.css`)
+- next-themes (light / dark / system), Motion, lucide-react icons
+- pnpm (`packageManager: pnpm@12.26.0`)
+
+## Installation
+
+Prerequisites: Node.js 20+ and pnpm (via corepack: `corepack enable`).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Usage
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm dev      # local development server on http://localhost:3000
+pnpm lint     # ESLint
+pnpm build    # production build (also type-checks)
+pnpm start    # serve the production build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Features
 
-## Learn More
+- Hero with anchor CTAs to `#projects` and `#contact`
+- Projects section: this repository as a real, linked entry; a second slot is
+  an explicitly labeled placeholder until a real project is added
+- Expertise section (Next.js, React, TypeScript, Node.js, Laravel, MySQL)
+- Contact section with a GitHub profile link; the public email line is a
+  labeled placeholder until a public address is provided
+- Light / dark / system theme toggle (44px target, visible focus ring,
+  reduced-motion aware)
+- Security headers from `next.config.ts` (CSP baseline, frame options,
+  nosniff, referrer and permissions policies; HSTS in production)
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+app/
+  layout.tsx        root layout, fonts, metadata
+  page.tsx          home page (header, hero, projects, expertise, contact, footer)
+  globals.css       design tokens, Tailwind v4 theme mapping, base styles
+components/
+  layout/           Container, SectionHeading
+  providers/        ThemeProvider (next-themes)
+  ui/               Button, Badge, ThemeToggle
+lib/
+  utils.ts          cn() class helper
+DESIGN.md           design direction and documented decisions
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Recent changes (2026-12-13)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Fixed the antislop/unslop audit findings: hero CTAs are real anchors to real
+  sections, theme toggle gained a focus ring and a 44px target, pointer cursor
+  added globally, placeholder title replaced, Inter removed (system sans body),
+  `transition-all` replaced with named properties, JS motion gated by
+  `prefers-reduced-motion`, dead starter SVGs/tokens/variants removed, and
+  `DESIGN.md` added.
+- Security: `pnpm audit` reports no known vulnerabilities; security headers
+  added and verified against the production server.
+- Fixed a pre-existing lint error in ThemeToggle by replacing the
+  effect-based mounted check with `useSyncExternalStore`.
