@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local skills
+D:\programm\portofolio\.unslop-anything
+D:\programm\portofolio\anti-slop
