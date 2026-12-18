@@ -30,10 +30,13 @@ pnpm start    # serve the production build
 
 ## Features
 
-- Entry gate: a lightweight cinematic "press enter" screen (staggered rise,
-  film grain, blinking prompt) with an explicit with-sound / without-sound
-  choice; the lofi BGM is synthesized live with WebAudio (no audio files)
-  and scaled from a header volume slider popover with eased fades
+- Pixel boot gate: INITIALIZATION and NOW LOADING phases with segmented
+  progress blocks, a cycling gradient loading-status label (English,
+  Japanese, Indonesian), then READY with a glass START button (enters with
+  music) and a borderless start-without-music text button; film grain and a
+  stepped pixel landscape finish the frame. The lofi BGM is synthesized
+  live with WebAudio (no audio files) and scaled from a header volume
+  slider popover with eased fades
 - Centered glass navbar pill with icon-only controls: globe language
   dropdown (two-phase fade-out/in switches, persisted), speaker volume
   slider popover (persisted), and a grouped palette theme panel with
@@ -41,7 +44,7 @@ pnpm start    # serve the production build
 - Scroll-driven project diagram: pastel schematic tiles step through how
   this site loads (browser, Next.js render, static delivery, paint)
 - Three languages (English, Indonesian, Japanese) with a header switcher,
-  persisted in localStorage
+  starting in English on every visit
 - Hero with anchor CTAs to `#projects` and `#contact`
 - Projects section: this repository as a real, linked entry; a second slot is
   an explicitly labeled placeholder until a real project is added
@@ -93,3 +96,10 @@ DESIGN.md           design direction and documented decisions
   changes, fading language switches, eased volume fades with +/- controls,
   and the scroll-driven pastel project diagram. Header controls moved into a
   centered glass pill with animated popovers for language, volume, and theme.
+- Pixel + Ghibli overhaul: DotGothic16 display type and Zen Maru Gothic body,
+  a Ghibli pastoral palette in both themes, the boot sequence described
+  above, and square pixel controls throughout.
+- Palette refined to black-blue, navy/blue, white/grey/cream, and old
+  yellow, with the boot status label retyping character by character between
+  English and Japanese every five seconds, a glitch-out pixel exit, and
+  the gate frame held pure black.

@@ -6,7 +6,7 @@ import { useLanguage } from "@/components/providers/language-provider";
 
 // Pastel tile fills borrowed from the reference schematic palette; ink text
 // and borders stay constant so every tile keeps contrast in both themes.
-const TILE_COLORS = ["#fcdcbd", "#cfe3b2", "#d7e5f5", "#ebe3f1"] as const;
+const TILE_COLORS = ["#a8c8ec", "#f2d492", "#c9d4e8", "#e8d9a8"] as const;
 
 export function ProjectDiagram() {
   const { t } = useLanguage();

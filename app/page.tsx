@@ -27,9 +27,9 @@ export default function Home() {
   const audio = useAudio();
   const [entered, setEntered] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const [bootReady, setBootReady] = useState(false);
   const [progress, setProgress] = useState(0);
   const enteredRef = useRef(false);
-  const headingRef = useRef<HTMLHeadingElement>(null);
   const hydrated = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -69,12 +69,9 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (entered) {
-      headingRef.current?.focus({ preventScroll: true });
-      return;
-    }
+    if (entered) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Enter" || enteredRef.current) return;
+      if (event.key !== "Enter" || enteredRef.current || !bootReady) return;
       const target = event.target as HTMLElement | null;
       if (
         target?.closest("button, a, input, textarea, select, [role='button']")
@@ -85,7 +82,35 @@ export default function Home() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [entered, handleEnter]);
+  }, [entered, handleEnter, bootReady]);
+
+  useEffect(() => {
+    if (entered) return;
+    const prevHtml = document.documentElement.style.overflow;
+    const prevBody = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    const prevent = (event: Event) => event.preventDefault();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (
+        ["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(
+          event.key,
+        )
+      ) {
+        event.preventDefault();
+      }
+    };
+    window.addEventListener("wheel", prevent, { passive: false });
+    window.addEventListener("touchmove", prevent, { passive: false });
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.documentElement.style.overflow = prevHtml;
+      document.body.style.overflow = prevBody;
+      window.removeEventListener("wheel", prevent);
+      window.removeEventListener("touchmove", prevent);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [entered]);
 
   return (
     <div className="film-grain relative min-h-screen bg-background py-12 text-foreground">
@@ -112,11 +137,7 @@ export default function Home() {
             <section className="py-20">
               <p className="mb-4 font-code text-sm text-muted">{t.heroKicker}</p>
 
-              <h1
-                ref={headingRef}
-                tabIndex={-1}
-                className="max-w-4xl font-heading text-5xl font-bold leading-tight sm:text-7xl"
-              >
+              <h1 className="pixel-title max-w-4xl font-heading text-5xl font-bold leading-tight sm:text-7xl">
                 {t.heroTitle1}
                 <br />
                 {t.heroTitle2}
@@ -227,7 +248,13 @@ export default function Home() {
         </Container>
       </div>
 
-      {!entered && <EntryGate leaving={leaving} onEnter={handleEnter} />}
+      {!entered && (
+        <EntryGate
+          leaving={leaving}
+          onReady={() => setBootReady(true)}
+          onEnter={handleEnter}
+        />
+      )}
     </div>
   );
 }

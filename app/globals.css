@@ -15,33 +15,33 @@
   color-scheme: light;
 
   /* Colors */
-  --background: #f4f0e8;
-  --foreground: #171717;
+  --background: #f7f2e2;
+  --foreground: #16233f;
 
-  --surface: #ffffff;
-  --surface-muted: #e9e5dc;
+  --surface: #fffdf6;
+  --surface-muted: #dfe3da;
 
-  --border: #171717;
-  --muted: #68645d;
+  --border: #16233f;
+  --muted: #55637a;
 
-  --accent: #e9d84c;
-  --accent-foreground: #171717;
+  --accent: #c99a2e;
+  --accent-foreground: #241a05;
 }
 
 .dark {
   color-scheme: dark;
 
-  --background: #171717;
-  --foreground: #f4f0e8;
+  --background: #000000;
+  --foreground: #f5efe0;
 
-  --surface: #242424;
-  --surface-muted: #303030;
+  --surface: #16233f;
+  --surface-muted: #1e2c47;
 
-  --border: #f4f0e8;
-  --muted: #aaa69e;
+  --border: #f5efe0;
+  --muted: #9fb0c3;
 
-  --accent: #e9d84c;
-  --accent-foreground: #171717;
+  --accent: #e3b959;
+  --accent-foreground: #241a05;
 }
 
 :root {
@@ -56,6 +56,11 @@
   backdrop-filter: blur(14px) saturate(1.25);
   -webkit-backdrop-filter: blur(14px) saturate(1.25);
   box-shadow: 0 10px 30px rgb(23 23 23 / 0.12);
+}
+
+.navbar-glass {
+  border: 2px solid var(--foreground);
+  box-shadow: 4px 4px 0 var(--foreground);
 }
 
 /* ========================================
@@ -153,16 +158,18 @@ a {
 /* Theme cross-fade: token changes (light to dark) ease over 350ms instead
    of snapping. Elements with their own transition utility keep theirs:
    a class rule wins over the universal selector. */
-*,
-*::before,
-*::after {
-  transition:
-    background-color 0.35s ease,
-    border-color 0.35s ease,
-    color 0.35s ease,
-    fill 0.35s ease,
-    stroke 0.35s ease,
-    box-shadow 0.35s ease;
+@layer base {
+  *,
+  *::before,
+  *::after {
+    transition:
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      color 0.35s ease,
+      fill 0.35s ease,
+      stroke 0.35s ease,
+      box-shadow 0.35s ease;
+  }
 }
 
 /* ========================================
@@ -183,12 +190,66 @@ a {
 @keyframes cinematic-settle {
   from {
     opacity: 0;
+    filter: blur(6px);
     transform: scale(1.04) translateY(8px);
   }
   to {
     opacity: 1;
+    filter: blur(0);
     transform: scale(1) translateY(0);
   }
+}
+
+@keyframes glitch-out {
+  0% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate(0, 0);
+  }
+  20% {
+    filter: blur(1px);
+    transform: translate(-4px, 2px);
+  }
+  40% {
+    filter: blur(2px);
+    transform: translate(4px, -2px) skewX(-2deg);
+  }
+  60% {
+    filter: blur(4px);
+    transform: translate(-3px, 1px);
+  }
+  80% {
+    opacity: 0.6;
+    filter: blur(6px);
+    transform: translate(3px, 0) scaleY(1.02);
+  }
+  100% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(-100%);
+  }
+}
+
+.animate-glitch-out {
+  animation: glitch-out 0.7s steps(12, end) both;
+}
+
+.start-button {
+  background-color: rgb(11 18 32 / 0.55);
+  color: #f5efe0;
+  box-shadow: 4px 4px 0 #9aa3ab;
+}
+
+.start-button:hover {
+  background-color: #e8e8e8;
+  color: #14161a;
+  box-shadow: 6px 6px 0 #e8e8e8;
+}
+
+.start-button:focus-visible {
+  box-shadow:
+    0 0 0 2px #e8e8e8,
+    4px 4px 0 #9aa3ab;
 }
 
 @keyframes cursor-blink {
@@ -304,6 +365,50 @@ input[type="range"].volume-slider {
 .volume-slider::-moz-range-track {
   height: 4px;
   background: var(--border);
+}
+
+@keyframes gradient-shift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes cloud-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(18px);
+  }
+}
+
+.loading-status-gradient {
+  background: linear-gradient(90deg, #6ea8e8, #9db8e8, #f2e3b8, #e3b959, #6ea8e8);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 7s linear infinite;
+}
+
+.ready-gradient {
+  background: linear-gradient(90deg, #ffffff, #9aa3ab, #e8e8e8, #6b7280, #ffffff);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 7s linear infinite;
+}
+
+.animate-cloud-drift {
+  animation: cloud-drift 12s ease-in-out infinite alternate;
+}
+
+.pixel-title {
+  text-shadow: 3px 3px 0 var(--accent);
 }
 
 .film-grain::after {

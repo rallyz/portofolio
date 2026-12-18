@@ -6,13 +6,11 @@ import {
   useEffect,
   useRef,
   useState,
-  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
 import {
   dictionaries,
-  isLocale,
   type Dictionary,
   type Locale,
 } from "@/lib/i18n";
@@ -26,37 +24,11 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-const STORAGE_KEY = "portfolio-locale";
-
-let cachedInitialLocale: Locale | null = null;
-
-function detectInitialLocale(): Locale {
-  if (cachedInitialLocale) return cachedInitialLocale;
-  const stored = window.localStorage.getItem(STORAGE_KEY);
-  if (isLocale(stored)) {
-    cachedInitialLocale = stored;
-  } else if (window.navigator.language.toLowerCase().startsWith("ja")) {
-    cachedInitialLocale = "ja";
-  } else if (window.navigator.language.toLowerCase().startsWith("id")) {
-    cachedInitialLocale = "id";
-  } else {
-    cachedInitialLocale = "en";
-  }
-  return cachedInitialLocale;
-}
-
-const emptySubscribe = () => () => {};
-
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [override, setOverride] = useState<Locale | null>(null);
+  // Every visit starts in English; a switch applies for the session.
+  const [locale, setLocaleState] = useState<Locale>("en");
   const [switching, setSwitching] = useState(false);
   const switchingRef = useRef(false);
-  const detected = useSyncExternalStore(
-    emptySubscribe,
-    detectInitialLocale,
-    () => "en" as Locale,
-  );
-  const locale = override ?? detected;
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -67,13 +39,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     switchingRef.current = true;
     setSwitching(true);
     window.setTimeout(() => {
-      setOverride(next);
-      cachedInitialLocale = next;
-      try {
-        window.localStorage.setItem(STORAGE_KEY, next);
-      } catch {
-        // Persistence is a convenience; the session state already changed.
-      }
+      setLocaleState(next);
       window.setTimeout(() => {
         switchingRef.current = false;
         setSwitching(false);

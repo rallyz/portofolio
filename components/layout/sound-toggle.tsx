@@ -26,7 +26,7 @@ export function SoundToggle() {
         aria-haspopup="true"
         aria-label={t.volumeLabel}
         title={t.volumeLabel}
-        className="flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="flex h-11 w-11 items-center justify-center rounded-none text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         <Icon size={18} aria-hidden="true" />
       </button>
@@ -35,7 +35,7 @@ export function SoundToggle() {
         <>
           {/* unslop-anything-ignore reduced-motion: globals.css collapses pop animations under prefers-reduced-motion */}
           <div
-            className={`glass-panel absolute left-1/2 top-[calc(100%+8px)] z-50 -ml-24 w-48 rounded-lg p-3 ${
+            className={`glass-panel absolute left-1/2 top-[calc(100%+8px)] z-50 -ml-24 w-48 rounded-none p-3 ${
             phase === "closing" ? "animate-pop-out" : "animate-pop-in"
           }`}
         >

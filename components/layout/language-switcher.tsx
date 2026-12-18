@@ -36,7 +36,7 @@ export function LanguageSwitcher() {
         aria-haspopup="true"
         aria-label={t.languageLabel}
         title={t.languageLabel}
-        className="flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex h-11 w-11 items-center justify-center rounded-none text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50"
       >
         <Globe size={18} aria-hidden="true" />
       </button>
@@ -47,7 +47,7 @@ export function LanguageSwitcher() {
           <div
             role="group"
             aria-label={t.languageLabel}
-            className={`glass-panel absolute left-1/2 top-[calc(100%+8px)] z-50 -ml-24 w-48 rounded-lg p-1.5 ${
+            className={`glass-panel absolute left-1/2 top-[calc(100%+8px)] z-50 -ml-24 w-48 rounded-none p-1.5 ${
               phase === "closing" ? "animate-pop-out" : "animate-pop-in"
             }`}
           >
@@ -59,7 +59,7 @@ export function LanguageSwitcher() {
                 type="button"
                 onClick={() => select(option.id)}
                 aria-pressed={active}
-                className="flex min-h-11 w-full items-center gap-2 rounded-md px-3 text-left font-code text-sm transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="flex min-h-11 w-full items-center gap-2 rounded-none px-3 text-left font-code text-sm transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <span className="w-8 font-semibold">{option.short}</span>
                 <span className="flex-1">{option.name}</span>

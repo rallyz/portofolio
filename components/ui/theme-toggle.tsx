@@ -28,7 +28,7 @@ export function ThemeToggle() {
         {
           value: "light",
           label: t.themePaper,
-          swatch: "linear-gradient(135deg, #f4f0e8 55%, #e9d84c 55%)",
+          swatch: "linear-gradient(135deg, #f7f2e2 55%, #c99a2e 55%)",
         },
       ],
     },
@@ -38,7 +38,7 @@ export function ThemeToggle() {
         {
           value: "dark",
           label: t.themeInk,
-          swatch: "linear-gradient(135deg, #171717 55%, #e9d84c 55%)",
+          swatch: "linear-gradient(135deg, #0b1220 55%, #e3b959 55%)",
         },
       ],
     },
@@ -48,7 +48,7 @@ export function ThemeToggle() {
         {
           value: "system",
           label: t.themeSystem,
-          swatch: "linear-gradient(90deg, #f4f0e8 50%, #171717 50%)",
+          swatch: "linear-gradient(90deg, #f7f2e2 50%, #0b1220 50%)",
         },
       ],
     },
@@ -57,7 +57,7 @@ export function ThemeToggle() {
   if (!mounted) {
     return (
       <div
-        className="h-11 w-11 rounded-full border border-border bg-surface"
+        className="h-11 w-11 rounded-none border border-border bg-surface"
         aria-hidden="true"
       />
     );
@@ -79,7 +79,7 @@ export function ThemeToggle() {
         aria-haspopup="true"
         aria-label={t.themeLabel}
         title={t.themeLabel}
-        className="flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="flex h-11 w-11 items-center justify-center rounded-none text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         <Palette size={18} aria-hidden="true" />
       </button>
@@ -88,7 +88,7 @@ export function ThemeToggle() {
         <>
           {/* unslop-anything-ignore reduced-motion: globals.css collapses pop animations under prefers-reduced-motion */}
           <div
-            className={`glass-panel absolute left-1/2 top-[calc(100%+8px)] z-50 -ml-28 w-56 rounded-lg p-2 ${
+            className={`glass-panel absolute left-1/2 top-[calc(100%+8px)] z-50 -ml-28 w-56 rounded-none p-2 ${
             phase === "closing" ? "animate-pop-out" : "animate-pop-in"
           }`}
         >
@@ -105,7 +105,7 @@ export function ThemeToggle() {
                     type="button"
                     onClick={() => select(option.value)}
                     aria-pressed={active}
-                    className="flex min-h-11 w-full items-center gap-2 rounded-md px-2 text-left font-code text-sm transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="flex min-h-11 w-full items-center gap-2 rounded-none px-2 text-left font-code text-sm transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     <span
                       aria-hidden="true"
